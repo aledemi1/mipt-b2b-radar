@@ -491,6 +491,57 @@ export function Landing() {
           </div>
         </section>
 
+        <section className="section" id="open" style={{ paddingTop: 8 }}>
+          <div className="wrap">
+            <h2>С какого экрана открыть кабинет</h2>
+            <p className="intro">
+              Четыре папки, в том порядке, в каком их стоит смотреть в демо. Цифра справа — сколько там лежит.
+            </p>
+            <ol className="queue">
+              <li>
+                <a href="#/claims">
+                  <span className="ord">01</span>
+                  <span>
+                    <b>Претензии</b>
+                    <p>Сначала навязчивые звонки: 11% отзывов, у рынка 2%.</p>
+                  </span>
+                  <span className="num">287</span>
+                </a>
+              </li>
+              <li>
+                <a href="#/churn">
+                  <span className="ord">02</span>
+                  <span>
+                    <b>Ушедшие</b>
+                    <p>Чаще называют Зуб.ру и Ami Clinic: 9 и 6 из 39.</p>
+                  </span>
+                  <span className="num">39</span>
+                </a>
+              </li>
+              <li>
+                <a href="#/doctors">
+                  <span className="ord">03</span>
+                  <span>
+                    <b>Врачи</b>
+                    <p>У Абрамяна Г. Р. претензий стало 11 вместо 3.</p>
+                  </span>
+                  <span className="num">8</span>
+                </a>
+              </li>
+              <li>
+                <a href="#/competitors">
+                  <span className="ord">04</span>
+                  <span>
+                    <b>Соседи ближе километра</b>
+                    <p>У «Стоматологии № 4» неверный диагноз — 18%, у демо-клиники 3%.</p>
+                  </span>
+                  <span className="num">5</span>
+                </a>
+              </li>
+            </ol>
+          </div>
+        </section>
+
         <section className="section" id="file" style={{ paddingTop: 8 }}>
           <div className="wrap dossier">
             <div>
