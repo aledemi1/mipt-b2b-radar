@@ -358,6 +358,38 @@ export function Landing() {
           </div>
         </section>
 
+        <section className="section" id="owner" style={{ paddingTop: 8 }}>
+          <div className="wrap">
+            <h2>Что чинить, кто назван и сдвинулась ли доля</h2>
+            <p className="intro">
+              Кабинет не ставит задачу и не назначает срок. Он показывает тему, человека из отзыва и то, стала доля меньше или больше.
+            </p>
+            <div className="cards">
+              <article className="card">
+                <div className="n">Что чинить</div>
+                <h3>Навязчивые звонки</h3>
+                <p>
+                  11% отзывов, у рынка 2%. Это 141 отзыв из 1 246. Просьбу не звонить стоит писать в карточку пациента, а не оставлять в ленте.
+                </p>
+              </article>
+              <article className="card">
+                <div className="n">Кто назван</div>
+                <h3>Абрамян Г. Р.</h3>
+                <p>
+                  В 13 отзывах цена вышла выше озвученной, и в них назван он. За квартал претензий стало 11 вместо 3. Смету имеет смысл присылать до лечения.
+                </p>
+              </article>
+              <article className="card">
+                <div className="n">Сдвинулась ли доля</div>
+                <h3>С января стало хуже</h3>
+                <p>
+                  В январе на один негативный отзыв приходилось 2,3 претензии, в сентябре — 3,4. У рынка весь год около 2,6. Доля выросла.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
         <section className="section" id="product" style={{ paddingTop: 0 }}>
           <div className="wrap">
             <h2>Рейтинг 5,0 не показывает, из-за чего не записываются</h2>
