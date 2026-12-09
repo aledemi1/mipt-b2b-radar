@@ -191,6 +191,41 @@ export function Landing() {
           </div>
         </section>
 
+        <section className="section" id="read" style={{ paddingTop: 8 }}>
+          <div className="wrap dossier">
+            <div>
+              <h2>Отзыв заканчивается шагом</h2>
+              <p className="intro">Фраза не остаётся в ленте. Под ней сразу видно, что проверить.</p>
+              <figure className="quote" style={{ marginTop: 24, minHeight: 0 }}>
+                <p>«Насчитали восемь пломб, в другой клинике нашли две. Туда и пошла.»</p>
+                <footer>
+                  <b>Навязывание лечения</b>
+                  Ушли в Стоматологию № 4 · 0,2 км
+                </footer>
+              </figure>
+            </div>
+            <article className="file">
+              <header>
+                <b>Что сделать</b>
+                <span>По этой фразе</span>
+              </header>
+              <ul>
+                <li>
+                  <span>Доля</span>
+                  <p>Навязывание лечения — 11% отзывов у вас и 8% у рынка.</p>
+                </li>
+                <li>
+                  <span>Шаг</span>
+                  <p>
+                    До начала лечения назвать, сколько работ нужно, и сверить это со сметой. Иначе человек проверяет
+                    это в клинике через дорогу.
+                  </p>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
         <section className="section" style={{ paddingTop: 0 }}>
           <div className="wrap">
             <h2>Четыре ответа без ленты отзывов</h2>

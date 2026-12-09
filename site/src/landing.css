@@ -214,15 +214,15 @@
 .col li { list-style: none; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.12); font-size: 15px; line-height: 1.4; }
 .col.after li { border-top-color: var(--line); }
 
-.land footer { background: var(--sidebar); color: #c4c7d1; }
+.land > footer { background: var(--sidebar); color: #c4c7d1; }
 .foot-grid { display: grid; gap: 28px; padding: 36px 0 8px; }
 .foot h3 { margin: 0 0 10px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #9a9dab; }
 .foot p { margin: 10px 0 0; max-width: 280px; font-size: 13px; line-height: 1.45; }
 .foot .brand { color: #fff; }
-.land footer a, .land footer button {
+.land > footer a, .land > footer button {
   display: block; padding: 5px 0; color: #fff; font-size: 14px; font-weight: 600; text-align: left;
 }
-.land footer a:hover, .land footer button:hover { color: #c7c9ff; }
+.land > footer a:hover, .land > footer button:hover { color: #c7c9ff; }
 .foot-note { border-top: 1px solid rgba(255,255,255,0.12); padding: 16px 0 28px; font-size: 13px; }
 
 .faq details { border-top: 1px solid var(--line); padding: 14px 0; }
