@@ -175,6 +175,12 @@
 .track i { display: block; height: 100%; background: var(--accent); }
 .track.market i { background: #c4c7d1; }
 
+.week { margin: 18px 0 0; padding: 0; }
+.week li { list-style: none; padding: 12px 0; border-top: 1px solid var(--line); }
+.week li:first-child { border-top: 0; }
+.week b { display: block; font-size: 16px; }
+.week span { display: block; margin-top: 4px; color: #3a3d46; font-size: 14.5px; line-height: 1.45; }
+
 .dossier { display: grid; gap: 22px; align-items: center; }
 .file {
   background: #fff; border: 1px solid var(--line); border-radius: 12px;
