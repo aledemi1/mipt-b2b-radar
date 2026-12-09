@@ -533,6 +533,29 @@ export function Landing() {
           </div>
         </section>
 
+        <section className="section" id="scope" style={{ paddingTop: 8 }}>
+          <div className="wrap">
+            <h2>Что входит в цифру, а что нет</h2>
+            <p className="intro">
+              Кабинет считает только то, что пациент написал публично. Остальное в демо не появляется.
+            </p>
+            <div className="cards">
+              <article className="card">
+                <h3>В цифре</h3>
+                <p>Публичные отзывы Яндекс.Карт. В демо — 22 000 отзывов и 720 стоматологий Москвы, срез на 12 сентября.</p>
+              </article>
+              <article className="card">
+                <h3>Вне цифры</h3>
+                <p>2ГИС, ПроДокторов, Google и база клиники сюда не входят. Если человек ушёл и не написал об этом, кабинета об уходе нет.</p>
+              </article>
+              <article className="card">
+                <h3>Кабинет не делает сам</h3>
+                <p>Не отвечает на отзывы и не звонит пациентам. Он показывает тему, долю и что сделать. Дальше решает клиника.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
         <section className="section" id="faq" style={{ paddingTop: 0 }}>
           <div className="wrap faq">
             <h2>Вопросы</h2>
