@@ -95,8 +95,55 @@
 .stats span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.4; }
 
 .section { padding: 56px 0; }
+.section[id] { scroll-margin-top: 88px; }
 .section h2 { margin: 0; max-width: 740px; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; font-weight: 700; letter-spacing: -0.03em; }
 .intro { max-width: 640px; margin: 12px 0 0; color: #3a3d46; font-size: 16px; line-height: 1.55; }
+
+.chapter { padding: 18px 0 6px; }
+.chapter-head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+  width: min(1160px, calc(100% - 40px)); margin: 0 auto; padding: 22px 4px 2px;
+}
+.chapter-head span {
+  display: inline-flex; align-items: center; height: 26px; padding: 0 9px;
+  border-radius: 7px; background: #fff; color: var(--accent);
+  border: 1px solid #dddff0; font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+}
+.chapter-head p {
+  margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: #3a3d46;
+}
+.chapter .section {
+  width: min(1160px, calc(100% - 40px));
+  margin: 16px auto;
+  padding: 32px 0 36px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.chapter .section > .wrap { width: min(1040px, calc(100% - 48px)); }
+.chapter .section:has(.dark) {
+  background: transparent; border: 0; padding: 4px 0;
+}
+.chapter .issue,
+.chapter .quote,
+.chapter .card,
+.chapter .step,
+.chapter .person,
+.chapter .outcomes li,
+.chapter .move article,
+.chapter .nearby,
+.chapter .queue,
+.chapter .trend,
+.chapter .file,
+.chapter .case-card,
+.chapter .feature {
+  background: var(--canvas);
+}
+.chapter .feature .mini,
+.chapter .case-grid div,
+.chapter .nearby li.you { background: #fff; }
+.chapter .queue a:hover { background: #fff; }
+.close { padding: 28px 0 72px; }
 
 .cards, .steps, .people, .quotes, .issues, .move { display: grid; gap: 12px; margin-top: 24px; }
 .move article { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px; }

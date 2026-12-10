@@ -101,7 +101,13 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="section" id="gaps" style={{ paddingTop: 8 }}>
+        <div className="chapter">
+          <div className="wrap chapter-head">
+            <span>01</span>
+            <p>Что не показывает оценка</p>
+          </div>
+
+        <section className="section" id="gaps">
           <div className="wrap">
             <h2>Чего не видно по рейтингу 5,0</h2>
             <p className="intro">
@@ -132,7 +138,7 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="section" id="week" style={{ paddingTop: 8 }}>
+        <section className="section" id="week">
           <div className="wrap dossier">
             <div>
               <h2>Три дела на эту неделю</h2>
@@ -171,6 +177,14 @@ export function Landing() {
           </div>
         </section>
 
+        </div>
+
+        <div className="chapter tint">
+          <div className="wrap chapter-head">
+            <span>02</span>
+            <p>Фразы пациентов</p>
+          </div>
+
         <section className="section" id="voices">
           <div className="wrap">
             <h2>Цифра в кабинете — это фраза пациента</h2>
@@ -191,7 +205,7 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="section" id="read" style={{ paddingTop: 8 }}>
+        <section className="section" id="read">
           <div className="wrap dossier">
             <div>
               <h2>Отзыв заканчивается шагом</h2>
@@ -226,7 +240,15 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="section" style={{ paddingTop: 0 }}>
+        </div>
+
+        <div className="chapter">
+          <div className="wrap chapter-head">
+            <span>03</span>
+            <p>Демо за год</p>
+          </div>
+
+        <section className="section">
           <div className="wrap">
             <h2>Четыре ответа без ленты отзывов</h2>
             <p className="intro">Их видно на первом экране кабинета. Каждый опирается на цифру из демо.</p>
@@ -251,7 +273,7 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="section" id="case" style={{ paddingTop: 8 }}>
+        <section className="section" id="case">
           <div className="wrap case">
             <div>
               <p className="eyebrow">Демо · Имплант Сити</p>
@@ -302,7 +324,7 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="section" id="trend" style={{ paddingTop: 8 }}>
+        <section className="section" id="trend">
           <div className="wrap">
             <h2>Претензий на отзыв стало больше, чем у рынка</h2>
             <p className="intro">
@@ -325,7 +347,7 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="section" id="shift" style={{ paddingTop: 0 }}>
+        <section className="section" id="shift">
           <div className="wrap">
             <h2>Кто за квартал просел, а кто держится</h2>
             <p className="intro">
@@ -359,7 +381,7 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="section" id="owner" style={{ paddingTop: 8 }}>
+        <section className="section" id="owner">
           <div className="wrap">
             <h2>Что чинить, кто назван и сдвинулась ли доля</h2>
             <p className="intro">
@@ -391,7 +413,15 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="section" id="product" style={{ paddingTop: 0 }}>
+        </div>
+
+        <div className="chapter tint">
+          <div className="wrap chapter-head">
+            <span>04</span>
+            <p>Экраны кабинета</p>
+          </div>
+
+        <section className="section" id="product">
           <div className="wrap">
             <h2>Рейтинг 5,0 не показывает, из-за чего не записываются</h2>
             <p className="intro">
@@ -467,7 +497,7 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="section" id="near" style={{ paddingTop: 8 }}>
+        <section className="section" id="near">
           <div className="wrap">
             <h2>Что пациент видит, когда ищет клинику рядом</h2>
             <p className="intro">
@@ -501,7 +531,15 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="section" id="how" style={{ paddingTop: 0 }}>
+        </div>
+
+        <div className="chapter">
+          <div className="wrap chapter-head">
+            <span>05</span>
+            <p>Порядок просмотра</p>
+          </div>
+
+        <section className="section" id="how">
           <div className="wrap">
             <h2>Как это устроено</h2>
             <div className="steps">
@@ -524,7 +562,7 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="section" id="open" style={{ paddingTop: 8 }}>
+        <section className="section" id="open">
           <div className="wrap">
             <h2>С какого экрана открыть кабинет</h2>
             <p className="intro">
@@ -575,7 +613,7 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="section" id="file" style={{ paddingTop: 8 }}>
+        <section className="section" id="file">
           <div className="wrap dossier">
             <div>
               <h2>Факты по клинике на одной карточке</h2>
@@ -614,7 +652,7 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="section" style={{ paddingTop: 0 }}>
+        <section className="section">
           <div className="wrap">
             <div className="dark">
               <h2>Одна и та же тема: в ленте и в кабинете</h2>
@@ -650,7 +688,15 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="section" id="praise" style={{ paddingTop: 0 }}>
+        </div>
+
+        <div className="chapter tint">
+          <div className="wrap chapter-head">
+            <span>06</span>
+            <p>Кому это открывать</p>
+          </div>
+
+        <section className="section" id="praise">
           <div className="wrap">
             <h2>Что в отзывах уже можно ставить в рекламу</h2>
             <p className="intro">
@@ -673,7 +719,7 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="section" id="who" style={{ paddingTop: 8 }}>
+        <section className="section" id="who">
           <div className="wrap">
             <h2>Кому открывать кабинет</h2>
             <div className="people">
@@ -693,7 +739,7 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="section" id="scope" style={{ paddingTop: 8 }}>
+        <section className="section" id="scope">
           <div className="wrap">
             <h2>Что входит в цифру, а что нет</h2>
             <p className="intro">
@@ -716,7 +762,7 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="section" id="faq" style={{ paddingTop: 0 }}>
+        <section className="section" id="faq">
           <div className="wrap faq">
             <h2>Вопросы</h2>
             <div style={{ marginTop: 8 }}>
@@ -730,7 +776,9 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="section" style={{ paddingTop: 8 }}>
+        </div>
+
+        <section className="section close">
           <div className="wrap">
             <div className="dark">
               <h2>Откройте демо так, как его видит клиника</h2>
