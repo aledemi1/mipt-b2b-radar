@@ -15,19 +15,18 @@ import { Card, Chip, Quote } from "../components/ui";
 export function Doctors({ clinic, doctorId }: { clinic: string; doctorId: string | null }) {
   const current = cabinetClinic(clinic);
   const [status, setStatus] = useState<"all" | DoctorStatus>("all");
-  if (!current.home) {
-    return (
-      <Card className="px-5 py-8 text-[13px] leading-snug text-muted">
-        Врачи {current.name} в демо не разобраны. Список по имени есть только у Имплант Сити.{" "}
-        <a className="font-semibold text-accent" href="#/doctors">
-          Открыть её врачей
-        </a>
-      </Card>
-    );
+  const roster = doctors.filter((item) => item.clinic === current.name);
+  const visible = roster.filter((item) => status === "all" || item.status === status);
+  const selected = visible.find((item) => item.id === doctorId) ?? visible[0] ?? roster[0];
+  const quotes = selected?.quotes
+    ? selected.quotes
+    : [...claims, ...churnCases]
+        .filter((item) => item.doctor === selected?.name)
+        .slice(0, 2)
+        .map((item) => ({ quote: item.quote, date: item.date, stars: item.stars }));
+  if (!selected) {
+    return <Card className="px-5 py-8 text-[13px] text-muted">В отзывах этой клиники врачей по имени нет.</Card>;
   }
-  const visible = doctors.filter((item) => status === "all" || item.status === status);
-  const selected = visible.find((item) => item.id === doctorId) ?? visible[0] ?? doctors[0];
-  const quotes = [...claims, ...churnCases].filter((item) => item.doctor === selected.name).slice(0, 2);
   const maxQ = Math.max(...selected.quarters, 1);
 
   return (
@@ -148,7 +147,7 @@ export function Doctors({ clinic, doctorId }: { clinic: string; doctorId: string
         </Card>
       </div>
 
-      <Card className="px-5 py-4">
+      {current.home ? <Card className="px-5 py-4">
         <h2 className="text-[14px] font-bold">Врачи конкурентов, которых хвалят</h2>
         <p className="mt-1 mb-3 text-[12px] text-muted">Названы по имени в отзывах 5★ клиник в радиусе 1 км</p>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -165,7 +164,7 @@ export function Doctors({ clinic, doctorId }: { clinic: string; doctorId: string
             </div>
           ))}
         </div>
-      </Card>
+      </Card> : null}
     </div>
   );
 }

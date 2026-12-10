@@ -1,12 +1,13 @@
 import { useMemo, useState } from "react";
-import { cabinetClinic, cabinetClinics, clinics, distLabel, fmt, indexTone, num, withClinic, type Clinic } from "../data";
+import { cabinetClinic, cabinetClinics, clinics, distanceKm, distLabel, fmt, indexTone, num, withClinic, type Clinic } from "../data";
 import { Card, Chip } from "../components/ui";
 
 const pageSize = 12;
 const pains = ["Навязчивые звонки", "Навязывание лечения", "Цена выше озвученной", "Неверный диагноз", "ДМС «не страховой случай»", "Брак и переделка", "Задержка приёма", "Грубость администратора"];
 
 export function Clinics({ clinic }: { clinic: string }) {
-  const youName = cabinetClinic(clinic).name;
+  const you = cabinetClinic(clinic);
+  const youName = you.name;
   const [query, setQuery] = useState("");
   const [radius, setRadius] = useState("any");
   const [minMarks, setMinMarks] = useState(true);
@@ -17,7 +18,8 @@ export function Clinics({ clinic }: { clinic: string }) {
   const [compare, setCompare] = useState(false);
 
   const filtered = useMemo(() => {
-    const list = clinics.filter((item) => {
+    const placed = clinics.map((item) => ({ ...item, km: distanceKm(youName, item) }));
+    const list = placed.filter((item) => {
       if (item.name === youName) return true;
       const hay = `${item.name} ${item.address}`.toLowerCase();
       if (query && !hay.includes(query.trim().toLowerCase())) return false;
@@ -108,7 +110,7 @@ export function Clinics({ clinic }: { clinic: string }) {
           <option value="index">Сортировка: индекс к рынку</option>
         </select>
         <span className="text-[12px] text-muted">
-          {filtered.length} в выборке · расстояние от Марксистской ул., 5 · выбрано {selected.length} из 6
+          {filtered.length} в выборке · расстояние от {you.clinic.address} · выбрано {selected.length} из 6
         </span>
       </div>
 

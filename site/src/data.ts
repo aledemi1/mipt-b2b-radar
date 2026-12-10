@@ -621,6 +621,7 @@ export const doctorStatus: Record<DoctorStatus, { label: string; tone: Tone }> =
 
 export type Doctor = {
   id: string;
+  clinic: string;
   name: string;
   spec: string;
   praise: number;
@@ -629,17 +630,33 @@ export type Doctor = {
   topics: string;
   status: DoctorStatus;
   action: string;
+  quotes?: { quote: string; date: string; stars: number }[];
 };
 
 export const doctors: Doctor[] = [
-  { id: "abramyan", name: "Абрамян Г. Р.", spec: "Стоматолог-ортопед", praise: 9, claims: 24, quarters: [3, 4, 6, 11], topics: "Цена выше озвученной 13 · навязывание 7", status: "up", action: "Письменная смета до начала лечения, разбор 13 случаев с врачом и администратором" },
-  { id: "sokolova", name: "Соколова Е. В.", spec: "Терапевт", praise: 31, claims: 6, quarters: [2, 1, 2, 1], topics: "Задержка приёма 3", status: "strong", action: "Использовать в рекламе: чаще всего хвалят по имени" },
-  { id: "kim", name: "Ким Д. А.", spec: "Хирург-имплантолог", praise: 19, claims: 9, quarters: [1, 3, 2, 3], topics: "Боль во время лечения 4 · брак 3", status: "watch", action: "Разобрать 4 отзыва про боль: протокол анестезии и согласие пациента" },
-  { id: "lebedev", name: "Лебедев М. И.", spec: "Ортопед", praise: 8, claims: 21, quarters: [5, 6, 4, 6], topics: "Брак и переделка 14 · возврат денег 4", status: "watch", action: "Гарантия на коронку в договоре и отдельный разбор 14 переделок" },
-  { id: "novikova", name: "Новикова Т. П.", spec: "Терапевт", praise: 22, claims: 5, quarters: [2, 1, 1, 1], topics: "Задержка приёма 4", status: "strong", action: "Сдвинуть слоты на 10 минут: претензии почти только про ожидание" },
-  { id: "guseynov", name: "Гусейнов Р. Ф.", spec: "Терапевт", praise: 6, claims: 18, quarters: [3, 4, 5, 6], topics: "Навязывание лечения 12 · неверный диагноз 4", status: "up", action: "Второй врач подтверждает план лечения до оплаты" },
-  { id: "orlova", name: "Орлова И. Н.", spec: "Терапевт", praise: 14, claims: 8, quarters: [3, 2, 2, 1], topics: "Неверный диагноз 5", status: "watch", action: "Снимок до лечения пульпита — в карту, не на словах" },
-  { id: "shevchenko", name: "Шевченко П. А.", spec: "Ортодонт", praise: 3, claims: 2, quarters: [0, 1, 0, 1], topics: "—", status: "few", action: "Меньше 5 упоминаний — статус не присваиваем, ждём ещё квартал" },
+  { id: "abramyan", clinic: "Имплант Сити", name: "Абрамян Г. Р.", spec: "Стоматолог-ортопед", praise: 9, claims: 24, quarters: [3, 4, 6, 11], topics: "Цена выше озвученной 13 · навязывание 7", status: "up", action: "Письменная смета до начала лечения, разбор 13 случаев с врачом и администратором" },
+  { id: "sokolova", clinic: "Имплант Сити", name: "Соколова Е. В.", spec: "Терапевт", praise: 31, claims: 6, quarters: [2, 1, 2, 1], topics: "Задержка приёма 3", status: "strong", action: "Использовать в рекламе: чаще всего хвалят по имени" },
+  { id: "kim", clinic: "Имплант Сити", name: "Ким Д. А.", spec: "Хирург-имплантолог", praise: 19, claims: 9, quarters: [1, 3, 2, 3], topics: "Боль во время лечения 4 · брак 3", status: "watch", action: "Разобрать 4 отзыва про боль: протокол анестезии и согласие пациента" },
+  { id: "lebedev", clinic: "Имплант Сити", name: "Лебедев М. И.", spec: "Ортопед", praise: 8, claims: 21, quarters: [5, 6, 4, 6], topics: "Брак и переделка 14 · возврат денег 4", status: "watch", action: "Гарантия на коронку в договоре и отдельный разбор 14 переделок" },
+  { id: "novikova", clinic: "Имплант Сити", name: "Новикова Т. П.", spec: "Терапевт", praise: 22, claims: 5, quarters: [2, 1, 1, 1], topics: "Задержка приёма 4", status: "strong", action: "Сдвинуть слоты на 10 минут: претензии почти только про ожидание" },
+  { id: "guseynov", clinic: "Имплант Сити", name: "Гусейнов Р. Ф.", spec: "Терапевт", praise: 6, claims: 18, quarters: [3, 4, 5, 6], topics: "Навязывание лечения 12 · неверный диагноз 4", status: "up", action: "Второй врач подтверждает план лечения до оплаты" },
+  { id: "orlova", clinic: "Имплант Сити", name: "Орлова И. Н.", spec: "Терапевт", praise: 14, claims: 8, quarters: [3, 2, 2, 1], topics: "Неверный диагноз 5", status: "watch", action: "Снимок до лечения пульпита — в карту, не на словах" },
+  { id: "shevchenko", clinic: "Имплант Сити", name: "Шевченко П. А.", spec: "Ортодонт", praise: 3, claims: 2, quarters: [0, 1, 0, 1], topics: "—", status: "few", action: "Меньше 5 упоминаний — статус не присваиваем, ждём ещё квартал" },
+  { id: "ahmedova", clinic: "Стоматология № 4", name: "Ахмедова Л. Р.", spec: "Терапевт", praise: 7, claims: 6, quarters: [2, 1, 2, 1], topics: "Неверный диагноз 4", status: "watch", action: "Снимок до лечения пульпита — в карту, не на словах", quotes: [{ quote: "Сказали пульпит, в соседней клинике нерв оказался живой.", date: "2 сен", stars: 1 }] },
+  { id: "sorokin", clinic: "Стоматология № 4", name: "Сорокин И. П.", spec: "Хирург", praise: 4, claims: 9, quarters: [1, 2, 3, 3], topics: "Неверный диагноз 6", status: "up", action: "Второй врач смотрит снимок до того, как назвать диагноз", quotes: [{ quote: "Удалили зуб, который можно было лечить. Ушла туда, где перепроверили.", date: "18 авг", stars: 1 }] },
+  { id: "volkova", clinic: "Стоматология № 4", name: "Волкова М. С.", spec: "Ортопед", praise: 11, claims: 2, quarters: [1, 0, 1, 0], topics: "Задержка приёма 2", status: "strong", action: "Можно ставить в рекламу: по имени хвалят чаще, чем жалуются", quotes: [{ quote: "Коронку объяснила по шагам, без сюрприза в конце.", date: "11 июл", stars: 5 }] },
+  { id: "kuznetsova", clinic: "Зуб.ру", name: "Кузнецова О. Л.", spec: "Терапевт", praise: 18, claims: 5, quarters: [1, 2, 1, 1], topics: "ДМС «не страховой случай» 3", status: "strong", action: "В рекламе оставить «план без лишнего», по ДМС сверять полис до приёма", quotes: [{ quote: "По ДМС отказали уже в кресле, хотя полис покрывал лечение.", date: "6 сен", stars: 1 }] },
+  { id: "ershov", clinic: "Зуб.ру", name: "Ершов Д. В.", spec: "Ортопед", praise: 6, claims: 14, quarters: [2, 3, 4, 5], topics: "Цена выше озвученной 8", status: "watch", action: "Письменная смета до начала ортопедии", quotes: [{ quote: "Назвали одну сумму, в договоре оказалась другая.", date: "20 авг", stars: 2 }] },
+  { id: "panina", clinic: "Зуб.ру", name: "Панина Е. К.", spec: "Хирург", praise: 9, claims: 4, quarters: [1, 1, 1, 1], topics: "Задержка приёма 2", status: "watch", action: "Не ставить хирургию вплотную к следующему пациенту", quotes: [{ quote: "Ждала сорок минут, хотя запись была на конкретное время.", date: "9 авг", stars: 2 }] },
+  { id: "martirosyan", clinic: "Ami Clinic", name: "Мартиросян А. В.", spec: "Хирург-имплантолог", praise: 27, claims: 4, quarters: [1, 1, 1, 1], topics: "Боль во время лечения 2", status: "strong", action: "Хвалят за объяснение и отсутствие боли — можно ставить в рекламу", quotes: [{ quote: "Объяснил каждый шаг, боли не было.", date: "4 сен", stars: 5 }] },
+  { id: "gromova", clinic: "Ami Clinic", name: "Громова Н. И.", spec: "Терапевт", praise: 8, claims: 16, quarters: [3, 4, 4, 5], topics: "Навязчивые звонки 11", status: "up", action: "Просьбу не звонить писать в карточку, не в общую ленту", quotes: [{ quote: "После консультации звонят каждую неделю, хотя просила не надо.", date: "12 сен", stars: 1 }] },
+  { id: "safin", clinic: "Ami Clinic", name: "Сафин Р. А.", spec: "Ортопед", praise: 12, claims: 7, quarters: [2, 1, 2, 2], topics: "Навязчивые звонки 4", status: "watch", action: "Звонок после сметы — только если пациент сам попросил", quotes: [{ quote: "Смету прислали, а на следующий день уже три звонка с уточнениями.", date: "27 авг", stars: 2 }] },
+  { id: "belov", clinic: "Все свои", name: "Белов С. Н.", spec: "Ортопед", praise: 12, claims: 6, quarters: [1, 2, 1, 2], topics: "Навязывание лечения 4", status: "watch", action: "План делить на «нужно» и «можно потом» до оплаты", quotes: [{ quote: "Коронки хвалят, но в план добавили работы, о которых не говорили.", date: "19 авг", stars: 2 }] },
+  { id: "ilina", clinic: "Все свои", name: "Ильина К. В.", spec: "Терапевт", praise: 20, claims: 3, quarters: [1, 1, 0, 1], topics: "Задержка приёма 2", status: "strong", action: "По имени хвалят чаще, чем жалуются", quotes: [{ quote: "Лечит спокойно и не предлагает лишнего.", date: "1 авг", stars: 5 }] },
+  { id: "morozov", clinic: "Все свои", name: "Морозов А. П.", spec: "Хирург", praise: 5, claims: 11, quarters: [2, 2, 3, 4], topics: "Навязывание лечения 8", status: "up", action: "Второй врач подтверждает план удаления до оплаты", quotes: [{ quote: "Настаивали удалить зуб, который в другой клинике вылечили.", date: "14 сен", stars: 1 }] },
+  { id: "demina", clinic: "Лёгкая стоматология", name: "Демина С. А.", spec: "Терапевт", praise: 9, claims: 2, quarters: [1, 0, 1, 0], topics: "Задержка приёма 1", status: "strong", action: "Мало претензий: можно упоминать в ответе соседу", quotes: [{ quote: "Пломбу поставили быстро и без лишних назначений.", date: "7 сен", stars: 5 }] },
+  { id: "kravtsov", clinic: "Лёгкая стоматология", name: "Кравцов П. Л.", spec: "Ортопед", praise: 2, claims: 3, quarters: [1, 1, 0, 1], topics: "Навязывание лечения 2", status: "few", action: "Меньше 5 упоминаний — статус не присваиваем", quotes: [{ quote: "Предложили коронку там, где хватало пломбы. Ушла лечиться дальше.", date: "16 авг", stars: 1 }] },
+  { id: "yusupova", clinic: "Лёгкая стоматология", name: "Юсупова А. М.", spec: "Терапевт", praise: 6, claims: 1, quarters: [0, 1, 0, 0], topics: "—", status: "strong", action: "Жалоб почти нет, похвал больше", quotes: [{ quote: "Всё объяснила до лечения, цена совпала со сметой.", date: "29 июл", stars: 5 }] },
 ];
 
 export const quarters = ["IV '25", "I '26", "II '26", "III '26"];
@@ -655,7 +672,179 @@ export function starColor(star: number) {
   return star <= 2 ? "#B91C1C" : "#B45309";
 }
 
+const bearingDeg: Record<string, number> = {
+  "Стоматология № 4": 20,
+  "Зуб.ру": 55,
+  "Ami Clinic": 95,
+  "Все свои": 200,
+  "Лёгкая стоматология": 150,
+  "Дента-Профи": 250,
+  "Профидент": 310,
+  "32 Дент": 8,
+  "Смайл Клиник": 72,
+  "Дентал Арт": 118,
+  "Доктор Зуб": 168,
+  "Имплант Про": 215,
+  "НоваДент": 262,
+  "Стоматология на Таганке": 305,
+  "Клиника 24": 338,
+  "Белая линия": 38,
+  "Семейный доктор": 82,
+  "Дент Лайф": 128,
+  "Дент-Элит": 185,
+  "Ортодонт Центр": 232,
+  "Улыбка": 278,
+  "Мастерская улыбок": 325,
+  "Кабинет на Рабочей": 108,
+};
+
+function clinicPoint(clinic: Clinic) {
+  const rad = ((bearingDeg[clinic.name] ?? 0) * Math.PI) / 180;
+  return { x: Math.cos(rad) * clinic.km, y: Math.sin(rad) * clinic.km };
+}
+
+export function distanceKm(fromName: string, clinic: Clinic) {
+  if (clinic.name === fromName) return 0;
+  const origin = clinics.find((item) => item.name === fromName);
+  if (!origin) return clinic.km;
+  const a = clinicPoint(origin);
+  const b = clinicPoint(clinic);
+  return Math.round(Math.hypot(b.x - a.x, b.y - a.y) * 10) / 10;
+}
+
 export function distLabel(km: number) {
-  if (km === 0) return "—";
+  if (km === 0) return "0 км";
   return `${num(km)} км`;
+}
+
+type ChurnView = {
+  total: number;
+  share: string;
+  market: string;
+  namedClinic: number;
+  namedDoctor: number;
+  destinations: { name: string; n: number }[];
+  reasons: { name: string; n: number }[];
+  cases: (Review & { to: string | null })[];
+};
+
+const otherChurn: Record<string, ChurnView> = {
+  "Зуб.ру": {
+    total: 6,
+    share: "6% от 108 негативных отзывов",
+    market: "рынок 6%",
+    namedClinic: 4,
+    namedDoctor: 3,
+    destinations: [
+      { name: "Имплант Сити", n: 2 },
+      { name: "Ami Clinic", n: 1 },
+      { name: "Стоматология № 4", n: 1 },
+      { name: "Клиника не названа", n: 2 },
+    ],
+    reasons: [
+      { name: "ДМС «не страховой случай»", n: 3 },
+      { name: "Цена выше озвученной", n: 2 },
+      { name: "Задержка приёма", n: 1 },
+    ],
+    cases: [
+      { date: "6 сен", daysAgo: 6, stars: 1, category: "ДМС «не страховой случай»", quote: "По ДМС отказали уже в кресле, хотя полис покрывал лечение. Долечилась в Имплант Сити.", doctor: "Кузнецова О. Л.", flags: ["left", "dms"], to: "Имплант Сити" },
+      { date: "20 авг", daysAgo: 23, stars: 2, category: "Цена выше озвученной", quote: "Назвали одну сумму, в договоре оказалась другая. Ушла в Ami.", doctor: "Ершов Д. В.", flags: ["left"], to: "Ami Clinic" },
+      { date: "9 авг", daysAgo: 34, stars: 2, category: "Задержка приёма", quote: "Ждала сорок минут и записалась к другим на Марксистской.", doctor: "Панина Е. К.", flags: ["left"], to: "Стоматология № 4" },
+      { date: "2 авг", daysAgo: 41, stars: 1, category: "ДМС «не страховой случай»", quote: "Сказали «не страховой случай» и предложили платную замену. Клинику не назвала.", doctor: null, flags: ["left", "dms"], to: null },
+    ],
+  },
+  "Стоматология № 4": {
+    total: 3,
+    share: "7% от 43 негативных отзывов",
+    market: "рынок 6%",
+    namedClinic: 2,
+    namedDoctor: 2,
+    destinations: [
+      { name: "Зуб.ру", n: 1 },
+      { name: "Имплант Сити", n: 1 },
+      { name: "Клиника не названа", n: 1 },
+    ],
+    reasons: [
+      { name: "Неверный диагноз", n: 2 },
+      { name: "Брак и переделка", n: 1 },
+    ],
+    cases: [
+      { date: "2 сен", daysAgo: 10, stars: 1, category: "Неверный диагноз", quote: "Сказали пульпит, в Имплант Сити нерв оказался живой.", doctor: "Ахмедова Л. Р.", flags: ["left"], to: "Имплант Сити" },
+      { date: "18 авг", daysAgo: 25, stars: 1, category: "Неверный диагноз", quote: "Удалили зуб, который можно было лечить. Перелечилась в Зуб.ру.", doctor: "Сорокин И. П.", flags: ["left"], to: "Зуб.ру" },
+      { date: "5 авг", daysAgo: 38, stars: 2, category: "Брак и переделка", quote: "Пломба выпала через неделю. Куда ушла, не написала.", doctor: null, flags: ["left"], to: null },
+    ],
+  },
+  "Ami Clinic": {
+    total: 8,
+    share: "4% от 201 негативного отзыва",
+    market: "рынок 6%",
+    namedClinic: 6,
+    namedDoctor: 4,
+    destinations: [
+      { name: "Имплант Сити", n: 3 },
+      { name: "Зуб.ру", n: 2 },
+      { name: "Все свои", n: 1 },
+      { name: "Клиника не названа", n: 2 },
+    ],
+    reasons: [
+      { name: "Навязчивые звонки и спам", n: 5 },
+      { name: "Навязывание лечения", n: 2 },
+      { name: "Цена выше озвученной", n: 1 },
+    ],
+    cases: [
+      { date: "12 сен", daysAgo: 4, stars: 1, category: "Навязчивые звонки и спам", quote: "После консультации звонят каждую неделю. Лечусь теперь в Имплант Сити.", doctor: "Громова Н. И.", flags: ["left"], to: "Имплант Сити" },
+      { date: "27 авг", daysAgo: 16, stars: 2, category: "Навязчивые звонки и спам", quote: "Смету прислали, а на следующий день уже три звонка. Ушла в Зуб.ру.", doctor: "Сафин Р. А.", flags: ["left"], to: "Зуб.ру" },
+      { date: "8 авг", daysAgo: 35, stars: 1, category: "Навязывание лечения", quote: "Добавили импланты, о которых на консультации не было речи. Долечилась во Все свои.", doctor: "Мартиросян А. В.", flags: ["left"], to: "Все свои" },
+      { date: "21 июл", daysAgo: 53, stars: 1, category: "Навязчивые звонки и спам", quote: "Просила не звонить, звонки продолжились. Клинику не назвала.", doctor: null, flags: ["left"], to: null },
+    ],
+  },
+  "Все свои": {
+    total: 4,
+    share: "3% от 118 негативных отзывов",
+    market: "рынок 6%",
+    namedClinic: 3,
+    namedDoctor: 2,
+    destinations: [
+      { name: "Имплант Сити", n: 2 },
+      { name: "Ami Clinic", n: 1 },
+      { name: "Клиника не названа", n: 1 },
+    ],
+    reasons: [
+      { name: "Навязывание лечения", n: 3 },
+      { name: "Цена выше озвученной", n: 1 },
+    ],
+    cases: [
+      { date: "14 сен", daysAgo: 2, stars: 1, category: "Навязывание лечения", quote: "Настаивали удалить зуб, который в Имплант Сити вылечили.", doctor: "Морозов А. П.", flags: ["left"], to: "Имплант Сити" },
+      { date: "19 авг", daysAgo: 24, stars: 2, category: "Навязывание лечения", quote: "В план добавили работы, о которых не говорили. Ушла в Ami.", doctor: "Белов С. Н.", flags: ["left"], to: "Ami Clinic" },
+      { date: "30 июл", daysAgo: 44, stars: 2, category: "Цена выше озвученной", quote: "Смета выросла уже после согласия. Куда ушла, не написала.", doctor: null, flags: ["left"], to: null },
+    ],
+  },
+  "Лёгкая стоматология": {
+    total: 1,
+    share: "3% от 32 негативных отзывов",
+    market: "рынок 6%",
+    namedClinic: 1,
+    namedDoctor: 1,
+    destinations: [{ name: "Имплант Сити", n: 1 }],
+    reasons: [{ name: "Навязывание лечения", n: 1 }],
+    cases: [
+      { date: "16 авг", daysAgo: 27, stars: 1, category: "Навязывание лечения", quote: "Предложили коронку там, где хватало пломбы. Долечилась в Имплант Сити.", doctor: "Кравцов П. Л.", flags: ["left"], to: "Имплант Сити" },
+    ],
+  },
+};
+
+export function churnView(name: string, period: Period): ChurnView {
+  if (name === "Имплант Сити") return { ...churnSnapshot(period), cases: churnCases };
+  return (
+    otherChurn[name] ?? {
+      total: 0,
+      share: "в демо нет случаев",
+      market: "рынок 6%",
+      namedClinic: 0,
+      namedDoctor: 0,
+      destinations: [],
+      reasons: [],
+      cases: [],
+    }
+  );
 }

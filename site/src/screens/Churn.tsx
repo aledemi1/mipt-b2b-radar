@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { cabinetClinic, churnCases, churnSnapshot, fmt, withinPeriod, type Period, type Review } from "../data";
+import { cabinetClinic, churnView, fmt, withinPeriod, type Period, type Review } from "../data";
 import { Card } from "../components/ui";
 
 export function Churn({
@@ -13,25 +13,11 @@ export function Churn({
 }) {
   const current = cabinetClinic(clinic);
   const [mode, setMode] = useState<"all" | "clinic" | "doctor">("all");
-  if (!current.home) {
-    return (
-      <Card className="px-5 py-6">
-        <div className="text-[12px] text-muted">Написали, что ушли</div>
-        <div className="mt-1 text-[28px] leading-none font-bold tracking-[-0.02em]">{current.clinic.left}</div>
-        <p className="mt-3 max-w-xl text-[13px] leading-snug text-muted">
-          Это число из отзывов {current.name}. Куда именно ушли и цитаты в демо есть только у Имплант Сити.{" "}
-          <a className="font-semibold text-accent" href="#/churn">
-            Открыть её список
-          </a>
-        </p>
-      </Card>
-    );
-  }
-  const snap = churnSnapshot(period);
-  const maxDest = Math.max(...snap.destinations.map((item) => item.n));
-  const maxReason = Math.max(...snap.reasons.map((item) => item.n));
-  const rows = churnCases.filter((item) => {
-    if (!withinPeriod(item.daysAgo, period)) return false;
+  const snap = churnView(current.name, period);
+  const maxDest = Math.max(...snap.destinations.map((item) => item.n), 1);
+  const maxReason = Math.max(...snap.reasons.map((item) => item.n), 1);
+  const rows = snap.cases.filter((item) => {
+    if (current.home && !withinPeriod(item.daysAgo, period)) return false;
     if (mode === "clinic") return Boolean(item.to);
     if (mode === "doctor") return Boolean(item.doctor);
     return true;

@@ -335,7 +335,7 @@ function ClinicOverview({ clinic, id }: { clinic: Clinic; id: string }) {
       </Card>
 
       <p className="text-[13px] leading-snug text-muted">
-        Отзывы, врачи и график по месяцам в демо разобраны только у Имплант Сити.{" "}
+        График по месяцам и лента отзывов в демо разобраны только у Имплант Сити.{" "}
         <a className="font-semibold text-accent" href="#/overview">
           Открыть её кабинет
         </a>
