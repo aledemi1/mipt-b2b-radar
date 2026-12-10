@@ -1,21 +1,38 @@
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import {
+  cabinetClinic,
+  clinicTopics,
   fmt,
+  gapTone,
   indexPos,
+  indexTone,
   monthActive,
   months,
   mult,
+  num,
   periodCopy,
   praise,
   priorities,
   signals,
   strengths,
+  withClinic,
+  type Clinic,
   type Period,
   type Review,
 } from "../data";
 import { Card, Chip, Quote, YouMarket } from "../components/ui";
 
-export function Overview({ period, onReview }: { period: Period; onReview: (review: Review) => void }) {
+export function Overview({
+  period,
+  clinic,
+  onReview,
+}: {
+  period: Period;
+  clinic: string;
+  onReview: (review: Review) => void;
+}) {
+  const current = cabinetClinic(clinic);
+  if (!current.home) return <ClinicOverview clinic={current.clinic} id={current.id} />;
   const stats = periodCopy(period);
   const chart = months.map((item, index) => ({
     ...item,
@@ -231,8 +248,117 @@ function priorityReview(item: (typeof priorities)[number]): Review {
   };
 }
 
-export function PrintSheet({ period }: { period: Period }) {
+function ClinicOverview({ clinic, id }: { clinic: Clinic; id: string }) {
+  const topics = clinicTopics(clinic.name);
+  const index = indexTone(clinic.index);
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <Card className="px-4 py-4">
+          <div className="text-[12px] text-muted">Главная тема</div>
+          <div className="mt-1.5 text-[18px] leading-tight font-bold tracking-[-0.02em]">{clinic.pain ?? "Мало данных"}</div>
+          <div className="mt-2 text-[12px] text-muted">{clinic.painDetail}</div>
+        </Card>
+        <Card className="px-4 py-4">
+          <div className="text-[12px] text-muted">Витрина / реальность</div>
+          <div className="mt-1.5 flex items-baseline gap-2">
+            <div className="text-[28px] leading-none font-bold tracking-[-0.02em]">{num(clinic.rating)}</div>
+            <span className="text-[12px] text-muted">на карте</span>
+          </div>
+          <div className="mt-1 text-[18px] font-bold text-bad">{fmt(clinic.oneStar)}</div>
+          <div className="text-[12px] text-muted">
+            отз. 1★ · {fmt(clinic.marks)} оценок · {fmt(clinic.negative)} негативных
+          </div>
+        </Card>
+        <Card className="px-4 py-4">
+          <div className="text-[12px] text-muted">Ушли к конкурентам</div>
+          <div className="mt-1.5 text-[28px] leading-none font-bold tracking-[-0.02em]">{clinic.left}</div>
+          <div className="mt-2 text-[12px] text-muted">написали об этом в отзыве</div>
+          <a className="mt-2 inline-block text-[12px] font-semibold text-accent" href={withClinic("/churn", id)}>
+            Что есть в демо →
+          </a>
+        </Card>
+        <Card className="px-4 py-4">
+          <div className="text-[12px] text-muted">Индекс против рынка</div>
+          <div className="mt-1.5 flex items-baseline gap-2">
+            <div className="text-[28px] leading-none font-bold tracking-[-0.02em]">{index.label}</div>
+            <Chip tone={index.tone}>{index.tone === "neutral" ? "как рынок" : index.tone === "bad" ? "выше рынка" : index.tone === "good" ? "ниже рынка" : "мало данных"}</Chip>
+          </div>
+          <div className="mt-2 text-[12px] text-muted">
+            {clinic.perReview == null ? "мало негативных отзывов" : `${num(clinic.perReview)} претензии на негативный отзыв`} · рынок 2,6
+          </div>
+          {clinic.index != null ? (
+            <div className="mt-3 flex items-center gap-2 text-[11px] text-muted">
+              <span>0,5×</span>
+              <div className="relative h-1 flex-1 rounded-full bg-[#EEEFF2]">
+                <div
+                  className="absolute top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-accent"
+                  style={{ left: `calc(${indexPos(clinic.index) * 100}% - 6px)` }}
+                />
+              </div>
+              <span>2×</span>
+            </div>
+          ) : null}
+        </Card>
+      </div>
+
+      <Card className="px-5 py-4">
+        <div className="mb-3 flex items-baseline justify-between gap-3">
+          <h2 className="text-[14px] font-bold">Темы против рынка</h2>
+          <span className="text-[12px] text-muted">доля претензий · 720 клиник Москвы</span>
+        </div>
+        <div className="flex flex-col gap-3">
+          {topics.map((item) => {
+            const tone = item.you == null ? null : gapTone(item.you, item.market);
+            return (
+              <div key={item.name}>
+                <div className="mb-1 flex items-start justify-between gap-3 text-[13px]">
+                  <span className="font-semibold">{item.name}</span>
+                  <span className="shrink-0 text-right text-muted">
+                    {item.you == null ? "мало данных" : <b className="text-accent">{item.you}%</b>}
+                    {item.of ? ` · ${item.of}` : ""} · рынок {item.market}%
+                  </span>
+                </div>
+                {item.you != null ? (
+                  <div className="flex items-center gap-3">
+                    <div className="min-w-0 flex-1">
+                      <div className="h-1.5 rounded-full bg-accent" style={{ width: `${(item.you / 28) * 100}%` }} />
+                      <div className="mt-1 h-1.5 rounded-full bg-market" style={{ width: `${(item.market / 28) * 100}%` }} />
+                    </div>
+                    {tone ? <Chip tone={tone.tone}>{tone.label}</Chip> : null}
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+      </Card>
+
+      <p className="text-[13px] leading-snug text-muted">
+        Отзывы, врачи и график по месяцам в демо разобраны только у Имплант Сити.{" "}
+        <a className="font-semibold text-accent" href="#/overview">
+          Открыть её кабинет
+        </a>
+      </p>
+    </div>
+  );
+}
+
+export function PrintSheet({ period, clinic }: { period: Period; clinic: string }) {
+  const current = cabinetClinic(clinic);
   const stats = periodCopy(period);
+  if (!current.home) {
+    const index = indexTone(current.clinic.index);
+    return (
+      <div className="print-only hidden text-ink">
+        <div className="text-[12px] text-muted">Пульс · {current.name} · демонстрация</div>
+        <h1 className="mt-1 text-[22px] font-bold">Обзор · срез за всё время</h1>
+        <p className="mt-1 text-[13px]">
+          Оценка {num(current.clinic.rating)}. Отзывов на 1 звезду {fmt(current.clinic.oneStar)}. Ушли: {current.clinic.left}. Индекс к рынку {index.label}.
+        </p>
+      </div>
+    );
+  }
   return (
     <div className="print-only hidden text-ink">
       <div className="text-[12px] text-muted">Пульс · Имплант Сити · демонстрация</div>

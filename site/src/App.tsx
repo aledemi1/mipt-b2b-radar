@@ -19,7 +19,7 @@ export default function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
     setReview(null);
-  }, [route.page, route.flag, route.doctor]);
+  }, [route.page, route.flag, route.doctor, route.clinic]);
 
   useEffect(() => {
     if (!review) return;
@@ -36,17 +36,17 @@ export default function App() {
 
   return (
     <>
-      <Shell page={route.page} period={period} onPeriod={setPeriod}>
+      <Shell page={route.page} period={period} clinic={route.clinic} onPeriod={setPeriod}>
         <div data-screen={route.page}>
-          {route.page === "overview" ? <Overview period={period} onReview={setReview} /> : null}
-          {route.page === "claims" ? <Claims period={period} flag={route.flag} onReview={setReview} /> : null}
-          {route.page === "competitors" ? <Competitors /> : null}
-          {route.page === "clinics" ? <Clinics /> : null}
-          {route.page === "churn" ? <Churn period={period} onReview={setReview} /> : null}
-          {route.page === "doctors" ? <Doctors doctorId={route.doctor} /> : null}
+          {route.page === "overview" ? <Overview period={period} clinic={route.clinic} onReview={setReview} /> : null}
+          {route.page === "claims" ? <Claims period={period} clinic={route.clinic} flag={route.flag} onReview={setReview} /> : null}
+          {route.page === "competitors" ? <Competitors clinic={route.clinic} /> : null}
+          {route.page === "clinics" ? <Clinics clinic={route.clinic} /> : null}
+          {route.page === "churn" ? <Churn period={period} clinic={route.clinic} onReview={setReview} /> : null}
+          {route.page === "doctors" ? <Doctors clinic={route.clinic} doctorId={route.doctor} /> : null}
         </div>
       </Shell>
-      <PrintSheet period={period} />
+      <PrintSheet period={period} clinic={route.clinic} />
       {review ? <ReviewDrawer review={review} onClose={() => setReview(null)} /> : null}
     </>
   );

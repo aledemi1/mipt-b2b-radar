@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  cabinetClinic,
   clinics,
   distLabel,
   fmt,
@@ -12,10 +13,13 @@ import {
 } from "../data";
 import { Card, Chip } from "../components/ui";
 
-export function Competitors() {
+export function Competitors({ clinic }: { clinic: string }) {
+  const current = cabinetClinic(clinic);
   const [radius, setRadius] = useState<0.4 | 1>(1);
   const [copied, setCopied] = useState<string | null>(null);
-  const nearby = clinics.filter((item) => item.you || (item.km > 0 && item.km <= radius));
+  const nearby = clinics
+    .filter((item) => item.name === current.name || item.km <= radius)
+    .sort((a, b) => (a.name === current.name ? -1 : b.name === current.name ? 1 : a.km - b.km));
   const names = nearby.map((item) => item.name);
 
   async function copy(text: string, clinic: string) {
@@ -42,7 +46,9 @@ export function Competitors() {
             <option value="0.4">0,4 км</option>
           </select>
         </label>
-        <span className="text-[12px] text-muted">{nearby.length - 1} клиник в радиусе, без вас</span>
+        <span className="text-[12px] text-muted">
+          {Math.max(0, nearby.length - 1)} клиник в радиусе, без вас · расстояние от Марксистской ул., 5
+        </span>
       </div>
 
       <Card className="overflow-hidden">
@@ -50,7 +56,7 @@ export function Competitors() {
           <table className="w-full min-w-[980px] border-collapse text-left text-[13px]">
             <thead className="text-[11.5px] font-semibold text-muted">
               <tr className="border-b border-line">
-                {["Клиника", "Расст.", "Рейтинг", "Оценок", "Отзывов 1★", "Претензий на отзыв", "Главная боль", "Ушли"].map(
+                {["Клиника", "От Марксистской", "Рейтинг", "Оценок", "Отзывов 1★", "Претензий на отзыв", "Главная боль", "Ушли"].map(
                   (label) => (
                     <th key={label} className="px-3 py-2 font-semibold first:pl-4">
                       {label}
@@ -60,13 +66,15 @@ export function Competitors() {
               </tr>
             </thead>
             <tbody>
-              {nearby.map((item) => (
-                <tr key={item.name} className="border-b border-line" style={{ background: item.you ? "#F3F2FE" : "white" }}>
+              {nearby.map((item) => {
+                const you = item.name === current.name;
+                return (
+                <tr key={item.name} className="border-b border-line" style={{ background: you ? "#F3F2FE" : "white" }}>
                   <td className="px-4 py-2.5">
-                    <div className="font-semibold" style={{ color: item.you ? "#4F46E5" : "#14151A" }}>
-                      {item.name} {item.you ? <Chip tone="neutral">вы</Chip> : null}
+                    <div className="font-semibold" style={{ color: you ? "#4F46E5" : "#14151A" }}>
+                      {item.name} {you ? <Chip tone="neutral">вы</Chip> : null}
                     </div>
-                    <div className="text-[12px] text-muted">{item.you ? item.address : `радиус ${distLabel(item.km)}`}</div>
+                    <div className="text-[12px] text-muted">{item.address}</div>
                   </td>
                   <td className="px-3 py-2.5">{distLabel(item.km)}</td>
                   <td className="px-3 py-2.5 font-semibold">{num(item.rating)}</td>
@@ -79,7 +87,8 @@ export function Competitors() {
                   </td>
                   <td className="px-3 py-2.5">{item.left}</td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -113,7 +122,7 @@ export function Competitors() {
                 <th className="px-2 py-2 text-left font-semibold text-muted">Категория</th>
                 {names.map((name) => (
                   <th key={name} className="px-1 py-2 text-center font-semibold text-muted">
-                    {name === "Имплант Сити" ? "Вы" : name}
+                    {name === current.name ? "Вы" : name}
                   </th>
                 ))}
               </tr>
@@ -141,7 +150,7 @@ export function Competitors() {
         </div>
       </Card>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      {current.home ? <div className="grid gap-4 lg:grid-cols-2">
         <Card className="px-5 py-4">
           <h2 className="text-[14px] font-bold">Их слабости → ваши офферы</h2>
           <p className="mt-1 mb-3 text-[12px] text-muted">Жёлтая метка — та же боль есть у вас, сначала исправьте</p>
@@ -182,7 +191,7 @@ export function Competitors() {
             ))}
           </div>
         </Card>
-      </div>
+      </div> : null}
     </div>
   );
 }

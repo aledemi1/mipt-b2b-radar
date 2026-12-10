@@ -1,14 +1,17 @@
 import { useState } from "react";
 import {
+  cabinetClinic,
   categories,
   categoryGroup,
   claims,
+  clinicTopics,
   flagMeta,
   fmt,
   gapTone,
   groups,
   starColor,
   stars,
+  withClinic,
   withinPeriod,
   type Flag,
   type Period,
@@ -25,15 +28,19 @@ const flags: { id: "all" | Flag; label: string }[] = [
 
 export function Claims({
   period,
+  clinic,
   flag,
   onReview,
 }: {
   period: Period;
+  clinic: string;
   flag: string | null;
   onReview: (review: Review) => void;
 }) {
   const [group, setGroup] = useState("all");
   const [showMinor, setShowMinor] = useState(false);
+  const current = cabinetClinic(clinic);
+  if (!current.home) return <ClinicClaims name={current.name} />;
   const activeFlag = flags.some((item) => item.id === flag) ? flag : "all";
   const visibleCategories = categories.filter((item) => !item.minor || showMinor);
   const rows = claims.filter((item) => {
@@ -63,7 +70,7 @@ export function Claims({
           {flags.map((item) => (
             <a
               key={item.id}
-              href={item.id === "all" ? "#/claims" : `#/claims?flag=${item.id}`}
+              href={item.id === "all" ? withClinic("/claims", clinic) : withClinic("/claims", clinic, { flag: item.id })}
               className={`rounded-md px-2.5 py-1 text-[12.5px] font-semibold ${activeFlag === item.id ? "bg-sidebar text-white" : "text-muted"}`}
             >
               {item.label}
@@ -217,6 +224,51 @@ export function Claims({
             </tbody>
           </table>
         </div>
+      </Card>
+    </div>
+  );
+}
+
+function ClinicClaims({ name }: { name: string }) {
+  const topics = clinicTopics(name);
+  return (
+    <div className="flex flex-col gap-4">
+      <Card className="px-5 py-4">
+        <div className="mb-3 flex items-baseline justify-between gap-3">
+          <h2 className="text-[14px] font-bold">Вы против рынка</h2>
+          <span className="text-[12px] text-muted">доля претензий · срез за всё время</span>
+        </div>
+        <div className="flex flex-col gap-3">
+          {topics.map((item) => {
+            const tone = item.you == null ? null : gapTone(item.you, item.market);
+            return (
+              <div key={item.name}>
+                <div className="mb-1 flex items-start justify-between gap-3 text-[13px]">
+                  <span className="font-semibold">{item.name}</span>
+                  <span className="shrink-0 text-right text-muted">
+                    {item.you == null ? "мало данных" : <b className="text-accent">{item.you}%</b>}
+                    {item.of ? ` · ${item.of}` : ""} · рынок {item.market}%
+                  </span>
+                </div>
+                {item.you != null ? (
+                  <div className="flex items-center gap-3">
+                    <div className="min-w-0 flex-1">
+                      <div className="h-1.5 rounded-full bg-accent" style={{ width: `${(item.you / 28) * 100}%` }} />
+                      <div className="mt-1 h-1.5 rounded-full bg-market" style={{ width: `${(item.market / 28) * 100}%` }} />
+                    </div>
+                    {tone ? <Chip tone={tone.tone}>{tone.label}</Chip> : null}
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+      </Card>
+      <Card className="px-5 py-8 text-center text-[13px] leading-snug text-muted">
+        Ленты отзывов для {name} в демо нет. Цитаты разобраны только у Имплант Сити.{" "}
+        <a className="font-semibold text-accent" href="#/claims">
+          Открыть её претензии
+        </a>
       </Card>
     </div>
   );

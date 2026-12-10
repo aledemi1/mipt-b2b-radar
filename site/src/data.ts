@@ -497,6 +497,50 @@ export function heatStyle(value: number | null) {
   return { background: "#4F46E5", color: "#ffffff" };
 }
 
+export const cabinetClinics = [
+  { id: "implant", name: "Имплант Сити" },
+  { id: "stoma4", name: "Стоматология № 4" },
+  { id: "zubru", name: "Зуб.ру" },
+  { id: "ami", name: "Ami Clinic" },
+  { id: "vse", name: "Все свои" },
+  { id: "legkaya", name: "Лёгкая стоматология" },
+] as const;
+
+export type CabinetId = (typeof cabinetClinics)[number]["id"];
+
+export function resolveClinic(id: string | null): CabinetId {
+  return cabinetClinics.some((item) => item.id === id) ? (id as CabinetId) : "implant";
+}
+
+export function cabinetClinic(id: string | null) {
+  const resolved = resolveClinic(id);
+  const meta = cabinetClinics.find((item) => item.id === resolved) ?? cabinetClinics[0];
+  const clinic = clinics.find((item) => item.name === meta.name) ?? clinics[0];
+  return { id: meta.id, name: meta.name, clinic, home: meta.id === "implant" };
+}
+
+export function clinicTopics(name: string) {
+  return heatCategories.map((category) => {
+    const cell = heat[category]?.[name];
+    const market = categories.find((item) => item.name === category)?.market ?? 0;
+    return { name: category, you: cell?.pct ?? null, market, of: cell?.of ?? "" };
+  });
+}
+
+export function withClinic(path: string, clinic: string, extra?: Record<string, string | null | undefined>) {
+  const params = new URLSearchParams();
+  if (clinic && clinic !== "implant") params.set("clinic", clinic);
+  if (extra) {
+    for (const [key, value] of Object.entries(extra)) {
+      if (value) params.set(key, value);
+    }
+  }
+  const clean = path.startsWith("#") ? path.slice(1) : path;
+  const base = clean.split("?")[0] || "/";
+  const query = params.toString();
+  return `#${base}${query ? `?${query}` : ""}`;
+}
+
 export const offers: { clinic: string; dist: string; weak: string; pct: string; text: string; status: string; tone: Tone }[] = [
   { clinic: "Стоматология № 4", dist: "0,2 км", weak: "неверный диагноз", pct: "18% (14 из 43)", text: "Диагноз подтверждает второй врач. Бесплатно.", status: "Можно использовать · у вас 3%", tone: "good" },
   { clinic: "Зуб.ру", dist: "0,3 км", weak: "ДМС «не страховой случай»", pct: "8% (9 из 108)", text: "По ДМС лечим всё, что покрывает полис. Без «не страхового случая».", status: "Можно использовать · у вас 4%, как рынок", tone: "good" },

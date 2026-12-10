@@ -1,17 +1,30 @@
 import { useState } from "react";
 import {
+  cabinetClinic,
   claims,
   churnCases,
   doctorStatus,
   doctors,
   quarters,
   rivalDoctors,
+  withClinic,
   type DoctorStatus,
 } from "../data";
 import { Card, Chip, Quote } from "../components/ui";
 
-export function Doctors({ doctorId }: { doctorId: string | null }) {
+export function Doctors({ clinic, doctorId }: { clinic: string; doctorId: string | null }) {
+  const current = cabinetClinic(clinic);
   const [status, setStatus] = useState<"all" | DoctorStatus>("all");
+  if (!current.home) {
+    return (
+      <Card className="px-5 py-8 text-[13px] leading-snug text-muted">
+        Врачи {current.name} в демо не разобраны. Список по имени есть только у Имплант Сити.{" "}
+        <a className="font-semibold text-accent" href="#/doctors">
+          Открыть её врачей
+        </a>
+      </Card>
+    );
+  }
   const visible = doctors.filter((item) => status === "all" || item.status === status);
   const selected = visible.find((item) => item.id === doctorId) ?? visible[0] ?? doctors[0];
   const quotes = [...claims, ...churnCases].filter((item) => item.doctor === selected.name).slice(0, 2);
@@ -61,7 +74,7 @@ export function Doctors({ doctorId }: { doctorId: string | null }) {
                 return (
                   <tr key={item.id} className="border-b border-line" style={{ background: active ? "#F3F2FE" : "white" }}>
                     <td className="px-4 py-2.5">
-                      <a href={`#/doctors?id=${item.id}`} className="font-semibold">
+                      <a href={withClinic("/doctors", clinic, { id: item.id })} className="font-semibold">
                         {item.name}
                       </a>
                       <div className="text-[12px] text-muted">{item.spec}</div>
